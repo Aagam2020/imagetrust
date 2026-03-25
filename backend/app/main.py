@@ -20,14 +20,21 @@ load_dotenv()
 
 app = FastAPI(title="ImageTrust API", version="0.1.0")
 
-frontend_origin = os.getenv("FRONTEND_ORIGIN", "http://localhost:3000")
+frontend_origins_env = os.getenv(
+    "FRONTEND_ORIGINS",
+    "http://localhost:3000,https://imagetruust.vercel.app"
+)
+
+frontend_origins = [origin.strip() for origin in frontend_origins_env.split(",") if origin.strip()]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[frontend_origin],
+    allow_origins=frontend_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
 
 
 @app.get("/health")
