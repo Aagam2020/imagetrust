@@ -1,0 +1,29 @@
+# env files (VERY IMPORTANT)
+.env
+.env.*
+!.env.example
+
+# macOS
+.DS_Store
+
+# logs
+*.log
+
+# node
+node_modules
+frontend/node_modules
+backend/node_modules
+.next
+out
+dist
+build
+
+# python (if backend uses python)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# misc
+coverage
+.cache
