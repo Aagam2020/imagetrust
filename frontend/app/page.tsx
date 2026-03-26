@@ -466,6 +466,20 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <footer className="page-attribution" aria-label="Site attribution">
+        <p>
+          Built by{" "}
+          <a
+            href="https://github.com/Aagam2020"
+            target="_blank"
+            rel="noreferrer"
+            className="page-attribution-link"
+          >
+            Aagam Shah
+          </a>
+        </p>
+      </footer>
     </main>
   );
 }
